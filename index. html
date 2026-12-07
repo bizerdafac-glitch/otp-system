@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTP Verification</title>
+</head>
+<body>
+<h2>Verifikasi OTP</h2>
+<p>Masukkan kode OTP kamu</p>
+<input type="text" id="otp" maxlength="6" placeholder="6 digit OTP">
+<button onclick="verify()">Verifikasi</button>
+<p id="hasil"></p>
+
+<script>
+function verify() {
+  const otp = document.getElementById("otp").value;
+  document.getElementById("hasil").innerText =
+    otp.length === 6 && /^\d{6}$/.test(otp)
+    ? "Format OTP valid"
+    : "Masukkan 6 digit angka";
+}
+</script>
+</body>
+</html>
